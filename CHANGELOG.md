@@ -1,4 +1,26 @@
 # Changelog
+## 0.4.13 (2026-12-14)
+
+- Fix: на rc1 проверка доверия больше не сводится к loopback. Ядро выбирается по фактическому API: `requestRejection` для 0.2.x, публичный `admit` для 0.3.0-rc.1; fallback отклоняет `Sec-Fetch-Site: cross-site|same-site` и сверяет `Origin`/`Referer` с `Host` (#80).
+- Fix: POST-маршруты push требуют собственный заголовок `x-dsh-notify: 1`, клиент его отправляет (#80).
+- Fix: peer-диапазоны `dsh-session` и `dsh-credentials` покрывают 0.3 prerelease-line (#81).
+
+## 0.4.12 (2026-12-12)
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
+
+## 0.4.11 (2026-12-12)
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
+
+## 0.4.10
+
+### Changed
+- Split the 1344-line server entry into domain modules: `lib/security.js` (request trust boundaries), `lib/sse.js` (SSE stream), `lib/webpush.js` (VAPID keys, subscription state, delivery), `lib/routes.js` (HTTP surface) and `lib/dispatch.js` (session dispatch). `lib/index.js` keeps the config schema and `apply()` (#76).
+- Push test seams (`setWebPushLibrary`, `settleWebPushDeliveries`) now live in `lib/webpush.js`; tests import the module directly instead of the public entry (#76).
+
+### Fixed
+- Toast shadow now derives from the theme (`color-mix(in srgb, var(--dsw-alias-label-primary) 24%, transparent)`) instead of a hardcoded `rgba(0,0,0,0.32)` (#75).
 
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
