@@ -139,7 +139,7 @@ Put each webhook URL into **Settings → Credentials**. In the plugin card, type
     webPush:
       enabled: false
       onlyWhenAway: true
-      subject: 'mailto:notify@localhost'
+      subject: 'https://github.com/GooDAnDReaDY/dsh-plugin-notify'
       stateFile: ''
 ```
 
@@ -152,7 +152,7 @@ Put each webhook URL into **Settings → Credentials**. In the plugin card, type
 | `notifySubagents` | boolean | `false` | Send notifications for delegated subagent turns (default false to suppress subagent noise). |
 | `webPush.enabled` | boolean | `false` | Web Push (PWA) channel: background push that reaches devices with every dsh tab closed (opt-in). |
 | `webPush.onlyWhenAway` | boolean | `true` | Skip web push while a browser client is connected to the SSE stream. |
-| `webPush.subject` | string | `mailto:notify@localhost` | VAPID subject (mailto:/https: contact) advertised to push services. |
+| `webPush.subject` | string | `https://github.com/GooDAnDReaDY/dsh-plugin-notify` | VAPID subject (mailto:/https: contact) advertised to push services. |
 | `webPush.stateFile` | string | empty | State file for VAPID keys and subscriptions (default `$DSH_HOME/plugin-notify-state.json`). |
 | `webPush.allowedHosts` | string[] | `[]` | Optional list of extra allowed push endpoint hostnames or wildcards (default allowlist covers Google FCM, Mozilla, Apple, Microsoft). |
 | `webhooks.*` | string | empty | Credential **name** whose value is the webhook URL. Empty disables the channel. |

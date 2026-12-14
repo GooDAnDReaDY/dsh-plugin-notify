@@ -139,7 +139,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
     webPush:
       enabled: false
       onlyWhenAway: true
-      subject: 'mailto:notify@localhost'
+      subject: 'https://github.com/GooDAnDReaDY/dsh-plugin-notify'
       stateFile: ''
 ```
 
@@ -160,7 +160,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
 | `excludeSessionPrefixes` | string[] | `[]` | Не слать уведомления, если `session.id` начинается с префикса. |
 | `webPush.enabled` | boolean | `false` | Канал Web Push (PWA): фоновая доставка при закрытых вкладках dsh (opt-in). |
 | `webPush.onlyWhenAway` | boolean | `true` | Пропускать web push, пока подключён браузерный клиент. |
-| `webPush.subject` | string | `mailto:notify@localhost` | VAPID-контакт (mailto:/https:), передаваемый push-сервисам. |
+| `webPush.subject` | string | `https://github.com/GooDAnDReaDY/dsh-plugin-notify` | VAPID-контакт (mailto:/https:), передаваемый push-сервисам. |
 | `webPush.stateFile` | string | пусто | Файл состояния для VAPID-ключей и подписок (по умолчанию `$DSH_HOME/plugin-notify-state.json`). |
 | `webPush.allowedHosts` | string[] | `[]` | Дополнительные доверенные хосты/маски push-эндпоинтов (по умолчанию строго разрешены Google FCM, Mozilla, Apple, Microsoft). |
 

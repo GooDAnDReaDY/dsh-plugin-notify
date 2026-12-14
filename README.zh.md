@@ -138,7 +138,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
     webPush:
       enabled: false
       onlyWhenAway: true
-      subject: 'mailto:notify@localhost'
+      subject: 'https://github.com/GooDAnDReaDY/dsh-plugin-notify'
       stateFile: ''
 ```
 
@@ -159,7 +159,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
 | `excludeSessionPrefixes` | string[] | `[]` | 当 `session.id` 以任一前缀开头时跳过通知。 |
 | `webPush.enabled` | boolean | `false` | 网页推送 (PWA) 通道：所有 dsh 标签页关闭时也能送达的后台推送（需手动开启）。 |
 | `webPush.onlyWhenAway` | boolean | `true` | 有浏览器客户端连接时跳过网页推送。 |
-| `webPush.subject` | string | `mailto:notify@localhost` | 向推送服务公示的 VAPID 联系方式（mailto:/https:）。 |
+| `webPush.subject` | string | `https://github.com/GooDAnDReaDY/dsh-plugin-notify` | 向推送服务公示的 VAPID 联系方式（mailto:/https:）。 |
 | `webPush.stateFile` | string | 空 | VAPID 密钥与订阅的状态文件（默认 `$DSH_HOME/plugin-notify-state.json`）。 |
 | `webPush.allowedHosts` | string[] | `[]` | 额外允许的推送端点域名或通配符列表（默认严格仅允许 Google FCM、Mozilla、Apple、Microsoft）。 |
 
