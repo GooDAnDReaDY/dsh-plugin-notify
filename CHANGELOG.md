@@ -1,3 +1,8 @@
+## 0.4.17 (2026-12-22)
+
+### Fixed
+- Describe fallback caches settings descriptors for 2 seconds and invalidates on change events (#7).
+
 ## 0.4.16 (2026-12-22)
 
 ### Fixed
