@@ -128,7 +128,7 @@ Put each webhook URL into **Settings → Credentials**. In the plugin card, type
       discord: NOTIFY_DISCORD_WEBHOOK
       custom: NOTIFY_CUSTOM_WEBHOOK
     events: [task_done, error, approval_requested, question_requested]
-    local: true
+    local: false
     timeoutMs: 5000
     dnd:
       start: ''
@@ -157,7 +157,7 @@ Put each webhook URL into **Settings → Credentials**. In the plugin card, type
 | `webPush.allowedHosts` | string[] | `[]` | Optional list of extra allowed push endpoint hostnames or wildcards (default allowlist covers Google FCM, Mozilla, Apple, Microsoft). |
 | `webhooks.*` | string | empty | Credential **name** whose value is the webhook URL. Empty disables the channel. |
 | `events` | string[] | `task_done`, `error`, `approval_requested`, `question_requested` | Event whitelist. Empty restores default events. |
-| `local` | boolean | `true` | macOS `osascript` popup; ignored on other platforms. |
+| `local` | boolean | `false` | Optional host-side macOS `osascript` notification (opt-in). Clicking it opens Script Editor; prefer `enableDesktopNotifications`. Skipped while desktop notifications are enabled and a UI client is connected; otherwise acts as a fallback. Ignored on non-macOS platforms. |
 | `timeoutMs` | number | `5000` | Per-request abort timeout. |
 | `dnd.start` / `dnd.end` | string | empty | `HH:MM` window. Equal or invalid values disable DND. |
 | `includeSession` | boolean | `true` | Append `Session: …` to the text body. |

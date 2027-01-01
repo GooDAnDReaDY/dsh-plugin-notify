@@ -127,7 +127,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
       discord: NOTIFY_DISCORD_WEBHOOK
       custom: NOTIFY_CUSTOM_WEBHOOK
     events: [task_done, error, approval_requested, question_requested]
-    local: true
+    local: false
     timeoutMs: 5000
     dnd:
       start: ''
@@ -151,7 +151,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
 | `notifySubagents` | boolean | `false` | 是否发送委托子代理（subagent）回合通知（默认为 false 以抑制子代理噪音）。 |
 | `webhooks.*` | string | 空 | 值为 Webhook URL 的凭据**名称**。空则关闭该通道。 |
 | `events` | string[] | `task_done`, `error`, `approval_requested`, `question_requested` | 事件白名单。空则恢复默认项。 |
-| `local` | boolean | `true` | macOS `osascript` 弹窗；其他平台忽略。 |
+| `local` | boolean | `false` | 可选的主机端 macOS `osascript` 通知（默认关闭，需显式开启）。点击该通知会打开“脚本编辑器”；建议优先使用 `enableDesktopNotifications`。当已启用桌面通知且有 UI 客户端连接时会跳过主机弹窗，否则作为后备通道。非 macOS 平台忽略。 |
 | `timeoutMs` | number | `5000` | 单次请求中止超时。 |
 | `dnd.start` / `dnd.end` | string | 空 | `HH:MM` 窗口。相等或非法则关闭免打扰。 |
 | `includeSession` | boolean | `true` | 在正文追加 `Session: …`。 |

@@ -1,3 +1,9 @@
+## 0.4.20 (2027-01-01)
+
+### Fixed
+- macOS host notification no longer opens Script Editor on click (GitHub #8 / #93): `local` now defaults to `false` (schema, host dispatch, and settings card), so the host-side `osascript` popup is opt-in; when `enableDesktopNotifications` is enabled and a UI client is connected, the host popup is skipped so only the clickable Desktop notification fires. The host popup remains a fallback when no client is connected.
+- Added the `shouldUseLocalNotification(cfg, sseClientCount)` helper, settings-card hint (en/zh), regression tests, and README/DESIGN documentation for the macOS `osascript` behavior.
+
 ## 0.4.19 (2026-12-27)
 
 ### Compatibility

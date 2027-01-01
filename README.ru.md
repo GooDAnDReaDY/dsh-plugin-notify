@@ -128,7 +128,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
       discord: NOTIFY_DISCORD_WEBHOOK
       custom: NOTIFY_CUSTOM_WEBHOOK
     events: [task_done, error, approval_requested, question_requested]
-    local: true
+    local: false
     timeoutMs: 5000
     dnd:
       start: ''
@@ -152,7 +152,7 @@ dsh plugin --profile web add @goodandready/dsh-plugin-notify
 | `notifySubagents` | boolean | `false` | Уведомлять о завершении задач во вспомогательных субагентах (по умолчанию false для подавления фонового шума). |
 | `webhooks.*` | string | пусто | **Имя** credential, значение которого — URL вебхука. Пусто отключает канал. |
 | `events` | string[] | `task_done`, `error`, `approval_requested`, `question_requested` | Белый список событий. Пусто восстанавливает значения по умолчанию. |
-| `local` | boolean | `true` | macOS `osascript`; на других ОС игнорируется. |
+| `local` | boolean | `false` | Опциональное host-уведомление macOS через `osascript` (opt-in). Клик по нему открывает Script Editor; предпочтительно использовать `enableDesktopNotifications`. При включённых desktop-уведомлениях и подключённом UI-клиенте host-попап пропускается, иначе работает как fallback. На других ОС игнорируется. |
 | `timeoutMs` | number | `5000` | Таймаут одного запроса. |
 | `dnd.start` / `dnd.end` | string | пусто | Окно `HH:MM`. Равные или невалидные значения отключают DND. |
 | `includeSession` | boolean | `true` | Добавить строку `Session: …`. |
